@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+/* Each section */
+section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  position: relative;
+  padding: 40px;
+}
+
+/* GLASS BUBBLE CARD */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 40px;
+  padding: 60px;
+  max-width: 750px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.4);
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+h1 {
+  font-size: 3em;
+  color: #b11226;
+}
+
+p {
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* SECTION BACKGROUNDS */
+#one {
+  background: 
+    linear-gradient(rgba(255, 245, 248, 0.75), rgba(255, 245, 248, 0.75)),
+    url("Grey Red Simple Monimalist Foto Collage Happy Valentine Day Instagram Post.png");
+  background-size: cover;
+  background-position: center;
+}
+
+#two {
+  background: linear-gradient(135deg, #ffe5ec, #ffffff);
+}
+
+#three {
+  background: linear-gradient(135deg, #ffffff, #ffd6e8);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Smooth fade in on scroll */
+section {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.8s ease;
+}
+
+section.active {
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<section id="one">
+  <div class="glass">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>May this day be filled with love, warmth, and tenderness.</p>
+  </div>
+</section>
+
+<section id="two">
+  <div class="glass">
+    <h1>Moments That Matter 💌</h1>
+    <p>
+      Every shared smile, every quiet moment, and every laugh
+      reminds me how meaningful connection truly is.
+    </p>
+  </div>
+</section>
+
+<section id="three">
+  <div class="glass">
+    <h1>Always & Forever ✨</h1>
+    <p>
+      No grand gestures. Just appreciation,
+      warmth, and love that feels real.
+    </p>
+  </div>
+</section>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.5 });
+
+sections.forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
